@@ -1,0 +1,28 @@
+[package]
+name = "strip-check"
+version = "0.1.1"
+edition = "2021"
+rust-version = "1.70"
+license = "MIT"
+description = "Typed scripts whose expected outcomes can never drive the engine: every line is an ORDER (an input), an OUTCOME (an assertion with a window) or a GLOSS (a note with an owner); a declared policy refuses result verbs, forced results and point-in-time outcomes; and the strip test runs the engine with and without every OUTCOME and requires identical checkpoints. Plus a referee-only override log. no_std + alloc."
+readme = "README.md"
+repository = "https://github.com/SuperInstance/strip-check"
+documentation = "https://docs.rs/strip-check"
+keywords = ["testing", "simulation", "deterministic", "script", "no-std"]
+categories = ["no-std", "simulation", "development-tools::testing", "game-development"]
+include = ["src/**", "examples/**", "tests/**", "README.md", "SPEC.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = []
+# implements std::error::Error
+std = ["honest-core/std", "tick-tape/std"]
+
+[dependencies]
+honest-core = "0.1.1"
+tick-tape = "0.1.1"
+
+[profile.test]
+opt-level = 2
+
+[package.metadata.docs.rs]
+all-features = true

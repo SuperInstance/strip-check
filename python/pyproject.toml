@@ -1,0 +1,28 @@
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[project]
+name = "strip-check"
+version = "0.1.0"
+description = "Typed scripts whose expected outcomes can never drive the engine: ORDER, OUTCOME and GLOSS lines, a declared policy that refuses result verbs, forced results and point-in-time outcomes, and the strip test that runs with and without every OUTCOME and requires identical checkpoints. Plus a referee-only override log. Rust core, Python wheel."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+license = { text = "MIT" }
+authors = [{ name = "SuperInstance (Casey DiGennaro)" }]
+keywords = ["testing", "deterministic", "script", "simulation", "replay"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Rust",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/SuperInstance/strip-check"
+Repository = "https://github.com/SuperInstance/strip-check"
+
+[tool.maturin]
+module-name = "strip_check"
+features = ["pyo3/extension-module"]
